@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1c28">
+    <title>Orchestrator-AI | Hydro Operations Simulation</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Orchestrator-AI home">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span><strong>Orchestrator-AI</strong><small>Hydro operations · simulation</small></span>
+      </a>
+      <div class="topbar-status"><span class="status-dot"></span><span id="connection-status">Connecting to local simulation…</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">SIMULATION / SYNTHETIC DATA ONLY</p>
+          <h1>Hydro system overview</h1>
+          <p class="subtitle">Explore sample water, structure, controls, maintenance, and environmental signals.</p>
+        </div>
+        <div class="simulation-badge"><span aria-hidden="true">◉</span> NO PLANT CONNECTION</div>
+      </section>
+
+      <section id="safety-notice" class="notice" role="note"></section>
+
+      <section class="section-heading">
+        <div><p class="eyebrow">LATEST SAMPLE</p><h2>Telemetry snapshot</h2></div>
+        <p id="updated-at" class="muted"></p>
+      </section>
+      <section id="metric-grid" class="metric-grid" aria-live="polite"></section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">24-HOUR SAMPLE</p><h2>Trend explorer</h2></div>
+            <label class="select-label" for="metric-select">Signal
+              <select id="metric-select"></select>
+            </label>
+          </div>
+          <div id="chart" class="chart" role="img" aria-label="Synthetic telemetry trend chart"></div>
+          <div class="chart-footer"><span id="chart-range"></span><span>Descriptive history only · no operating limits</span></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">DESCRIPTIVE ONLY</p><h2>System observations</h2></div>
+            <span class="panel-icon" aria-hidden="true">↗</span>
+          </div>
+          <div id="observations" class="list"></div>
+        </article>
+      </section>
+
+      <section class="content-grid lower-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">DEMO ONLY</p><h2>Control request simulator</h2></div>
+            <span class="panel-icon" aria-hidden="true">⌁</span>
+          </div>
+          <p class="panel-description">Illustrative 0–100 UI scale. Submitting updates temporary in-memory demo state only; no command is transmitted.</p>
+          <form id="control-form" class="control-form">
+            <label for="control-channel">Demo channel
+              <select id="control-channel">
+                <option value="gate_position_pct">Gate position (simulated %)</option>
+                <option value="turbine_load_pct">Turbine load (simulated %)</option>
+              </select>
+            </label>
+            <label for="control-value">Demo value
+              <input id="control-value" type="number" min="0" max="100" step="1" value="40" required>
+            </label>
+            <button type="submit">Simulate request</button>
+          </form>
+          <p id="control-state" class="control-state" aria-live="polite"></p>
+          <p id="control-result" class="result-message" aria-live="polite"></p>
+          <div id="control-events" class="list compact-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">SYNTHETIC CONFIGURATION</p><h2>Rule playground</h2></div>
+            <span class="panel-icon" aria-hidden="true">⌘</span>
+          </div>
+          <p class="panel-description">Compare a synthetic reading with a temporary demo value. This does not create an operational or safety alarm.</p>
+          <form id="rule-form" class="control-form rule-form">
+            <label for="rule-metric">Signal
+              <select id="rule-metric"></select>
+            </label>
+            <label for="rule-direction">Condition
+              <select id="rule-direction">
+                <option value="above">Above</option>
+                <option value="below">Below</option>
+              </select>
+            </label>
+            <label for="rule-value">Demo value
+              <input id="rule-value" type="number" step="any" required placeholder="Enter a sample value">
+            </label>
+            <button type="submit">Evaluate demo rule</button>
+          </form>
+          <p id="rule-result" class="result-message" aria-live="polite"></p>
+        </article>
+      </section>
+
+      <section class="content-grid lower-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">EXAMPLE RECORDS</p><h2>Maintenance schedule</h2></div>
+            <span class="panel-icon" aria-hidden="true">⚙</span>
+          </div>
+          <div id="maintenance" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">SIMULATED CCTV</p><h2>Water & asset observations</h2></div>
+            <span class="panel-icon" aria-hidden="true">◉</span>
+          </div>
+          <div class="camera-scene" role="img" aria-label="Synthetic illustration of a river channel; not a real camera feed">
+            <div class="camera-overlay"><span>SIMULATED SCENE</span><span>NO VIDEO INPUT</span></div>
+            <div class="scene-sky"></div><div class="scene-ridge"></div><div class="scene-water"></div>
+            <div class="scene-spillway"></div><div class="scene-sensor"></div>
+          </div>
+          <div id="camera-events" class="list"></div>
+          <p class="panel-footnote">Synthetic scene and events only. No live stream, recording, face recognition, or identity tracking.</p>
+        </article>
+      </section>
+
+      <section class="boundary-note">
+        <span class="boundary-icon" aria-hidden="true">i</span>
+        <div><strong>Simulation boundary</strong><p id="control-boundary"></p><p>Never use this prototype or its illustrative values for real gate/turbine operation, protective actions, structural safety assessment, or environmental compliance.</p></div>
+      </section>
+    </main>
+
+    <footer><span>Orchestrator-AI · local simulation</span><span>All data and events are synthetic, temporary, and not site-calibrated.</span></footer>
+  </body>
+</html>
